@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search> 
+  
+  
+    
+    <entry>
+      <title>Hello World</title>
+      <link href="/2026/01/12/hello-world/"/>
+      <url>/2026/01/12/hello-world/</url>
+      
+        <content type="html"><![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p><h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p><h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p><h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p><h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>]]></content>
+      
+      
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>添加今日诗词</title>
+      <link href="/2026/01/08/%E6%B7%BB%E5%8A%A0%E4%BB%8A%E6%97%A5%E8%AF%97%E8%AF%8D/"/>
+      <url>/2026/01/08/%E6%B7%BB%E5%8A%A0%E4%BB%8A%E6%97%A5%E8%AF%97%E8%AF%8D/</url>
+      
+        <content type="html"><![CDATA[<p>本文将介绍如何增添随机诗词的展示。</p><p>具体效果如下：</p><p>创建组件</p><p>主题新建themes&#x2F;anzhiyu&#x2F;layout&#x2F;includes&#x2F;widget&#x2F;card_poem.pug，内容如下</p><p>#card-poem.card-widget<br>    #poem_sentence<br>    #poem_info<br>        #poem_dynasty<br>        #poem_author<br>script(src&#x3D;’<a href="https://cdn.jsdelivr.net/npm/js-heo@1.0.11/poem/jinrishici.js">https://cdn.jsdelivr.net/npm/js-heo@1.0.11/poem/jinrishici.js</a>‘, charset&#x3D;’utf-8’)<br>script(type&#x3D;’text&#x2F;javascript’).<br>  jinrishici.load(function(result) {<br>  var sentence &#x3D; document.querySelector(“#poem_sentence”)<br>  var author &#x3D; document.querySelector(“#poem_author”)<br>  var dynasty &#x3D; document.querySelector(“#poem_dynasty”)</p><p>  var sentenceText &#x3D; result.data.content<br>  sentenceText &#x3D; sentenceText.substr(0, sentenceText.length - 1);<br>  sentence.innerHTML &#x3D; sentenceText<br>  dynasty.innerHTML &#x3D; result.data.origin.dynasty<br>  author.innerHTML &#x3D; result.data.origin.author + ‘《’ + result.data.origin.title + ‘》’<br>  });</p><p>引入组件</p><p>在themes&#x2F;anzhiyu&#x2F;layout&#x2F;includes&#x2F;widget&#x2F;index.pug中你需要的位置添加以下内容</p><p>!&#x3D;partial(‘includes&#x2F;widget&#x2F;card_poem’, {}, {cache: true})</p><p>引入CSS</p><p>在主题配置文件中添加</p><p>inject:<br>head:</p><ul><li></li></ul><p>heoMainColor.css</p><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/js-heo@1.0.11/mainColor/heoMainColor.css"><p>引用主css</p><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/js-heo@1.0.11/poem/poem.css"><p>这里调用的是今日诗词API，是一个可以返回一句古诗词名句的接口。</p><p>它可以通过图片和 JSON 格式调用。今日诗词 API 根据不同地点、时间、节日、季节、天气、景观、城市进行智能推荐。</p><p>访问链接：<a href="https://www.jinrishici.com/">https://www.jinrishici.com</a><br>头像头像<br>lishuai<br>添加今日诗词<br>本博客所有文章除特别声明外，均采用 CC BY-NC-SA 4.0 许可协议。转载请注明来自 z00o！</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> hexo </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> hexo </tag>
+            
+            <tag> 侧边栏 </tag>
+            
+            <tag> 诗词 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>字数统计</title>
+      <link href="/2026/01/08/%E5%AD%97%E6%95%B0%E7%BB%9F%E8%AE%A1/"/>
+      <url>/2026/01/08/%E5%AD%97%E6%95%B0%E7%BB%9F%E8%AE%A1/</url>
+      
+        <content type="html"><![CDATA[<p>字数统计</p><p>要为 AnZhiYu 配上字数统计特性, 你需要如下几个步骤:</p><p>打开 hexo 工作目录</p><p>npm install hexo-wordcount –save or yarn add hexo-wordcount</p><p>修改 主题配置文件:</p><p>wordcount:<br>  enable: true<br>  post_wordcount: true<br>  min2read: true<br>  total_wordcount: true</p><p>头像头像<br>lishuai<br>字数统计<br>本博客所有文章除特别声明外，均采用 CC BY-NC-SA 4.0 许可协议。转载请注明来自 z00o！</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> hexo </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> hexo </tag>
+            
+            <tag> 统计 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>搜索</title>
+      <link href="/2026/01/08/%E6%90%9C%E7%B4%A2/"/>
+      <url>/2026/01/08/%E6%90%9C%E7%B4%A2/</url>
+      
+        <content type="html"><![CDATA[<p>搜索功能</p><p>安装插件</p><p>npm install hexo-generator-search –save</p><p>可以在根 _config.yml 中配置这个插件</p><p> ##Local Search本地搜索<br>search:<br>path: search.xml<br>field: post<br>format: html<br>limit: 10000</p><p>修改 主题配置文件</p><p>local_search:<br>  enable: false<br>  preload: false<br>  CDN:</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> hexo </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> hexo </tag>
+            
+            <tag> 搜索 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>hexo本地环境配置</title>
+      <link href="/2026/01/08/hexo%E6%9C%AC%E5%9C%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/"/>
+      <url>/2026/01/08/hexo%E6%9C%AC%E5%9C%B0%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/</url>
+      
+        <content type="html"><![CDATA[<p>Hexo 本地环境配置<br>一、安装git</p><p>1.点击安装包，进行安装<br>2.安装完成后，鼠标右键可以看到：Git Bash Here, 点击后打开命令窗口</p><p>git –version        # 查看git版本</p><p>二、安装Node.js</p><pre><code>点击安装包，进行安装安装完成后，配置环境变量，并在终端里面输入：</code></pre><p>node -v       # 查看node.js版本</p><pre><code>npm 的下载速度受到网络环境和源服务器的影响，如果存在 npm 命令执行非常慢的情况，可以使用国内的镜像源来加速下载</code></pre><p>npm config set registry <a href="https://registry.npmmirror.com/">https://registry.npmmirror.com</a>   #切换为淘宝NPM镜像站<br>npm config set registry <a href="https://mirrors.cloud.tencent.com/npm/">https://mirrors.cloud.tencent.com/npm/</a>  # 切换为腾讯镜像<br>npm config set registry <a href="https://registry.npmjs.org/">https://registry.npmjs.org</a>  # 切换为官方镜像</p><p>查看镜像使用状态</p><p>npm config get registry  # 查看镜像使用状态</p><p>如果返回 <a href="https://registry.npmmirror.com/">https://registry.npmmirror.com</a>, 说明配置的是淘宝镜像<br>三、安装hexo<br>全局安装</p><p>yarn global add hexo-cli # yarn<br>npm install -g hexo-cli# npm</p><p>局部安装</p><p>yarn add hexo# yarn<br>npm intall hexo # npm</p><p>检查hexo 版本</p><p>hexo -v       # 查看hexo版本</p><p>生成静态网页</p><p>hexo g         # 生成静态网页<br>hexo s         # 本地预览<br>hexo clean     # 清除本地缓存</p><p>在本地浏览器访问：<a href="http://localhost:4000/">http://localhost:4000</a></p>]]></content>
+      
+      
+      <categories>
+          
+          <category> hexo </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> hexo </tag>
+            
+            <tag> 博客 </tag>
+            
+            <tag> git </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>安知鱼主题配置</title>
+      <link href="/2026/01/08/%E5%AE%89%E7%9F%A5%E9%B1%BC%E4%B8%BB%E9%A2%98%E9%85%8D%E7%BD%AE/"/>
+      <url>/2026/01/08/%E5%AE%89%E7%9F%A5%E9%B1%BC%E4%B8%BB%E9%A2%98%E9%85%8D%E7%BD%AE/</url>
+      
+        <content type="html"><![CDATA[<p>主题安装</p><p>(npm安装):</p><p>npm i hexo-theme-anzhiyu</p><pre><code>此方法只支持 Hexo 5.0.0 以上版本 通过 npm 安装并不会在 themes 里生成主题文件夹，而是在 node_modules 里生成</code></pre><p>应用主题</p><p>打开 Hexo 根目录下的 config.yml, 找到以下配置项，把主题改为anzhiyu</p><h1 id="Extensions"><a href="#Extensions" class="headerlink" title="Extensions"></a>Extensions</h1><h2 id="Plugins-https-hexo-io-plugins"><a href="#Plugins-https-hexo-io-plugins" class="headerlink" title="Plugins: https://hexo.io/plugins/"></a>Plugins: <a href="https://hexo.io/plugins/">https://hexo.io/plugins/</a></h2><h2 id="Themes-https-hexo-io-themes"><a href="#Themes-https-hexo-io-themes" class="headerlink" title="Themes: https://hexo.io/themes/"></a>Themes: <a href="https://hexo.io/themes/">https://hexo.io/themes/</a></h2><p>theme: anzhiyu</p><p>安装 pug 和 stylus 渲染插件</p><p>npm install hexo-renderer-pug hexo-renderer-stylus –save</p><p>无法安装可以使用cnpm进行安装</p><p>npm install hexo-renderer-pug hexo-renderer-stylus –save –registry&#x3D;<a href="http://registry.npmmirror.com/">http://registry.npmmirror.com</a></p><p>本地启动 hexo</p><p>hexo cl<br>hexo g<br>hexo s</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> hexo </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> hexo </tag>
+            
+            <tag> 主题 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>永久链接</title>
+      <link href="/2026/01/08/%E6%B0%B8%E4%B9%85%E9%93%BE%E6%8E%A5/"/>
+      <url>/2026/01/08/%E6%B0%B8%E4%B9%85%E9%93%BE%E6%8E%A5/</url>
+      
+        <content type="html"><![CDATA[<p>文章生成永久链接</p><p>使用 hexo-abbrlink 的 Hexo 插件来实现文章生成永久链接，安装命令如下：</p><p>npm install hexo-abbrlink –save</p><p>在 Hexo 根目录下的 _config.yml 文件中，新增以下的配置项：</p><p>abbrlink:<br>    alg: crc16   #算法：<br>    rep: hex     #输出进制：十进制和十六进制，默认为10进制。丨dec为十进制，hex为十六进制</p><p>将 _config.yml 文件中的 permalink 的值修改为如下内容：</p><p>permalink: posts&#x2F;:abbrlink.html  # 此处可以自己设置，也可以直接使用 :&#x2F;abbrlink</p><p>执行 hexo clean &amp;&amp; hexo g 重新生成博客文件，就可以生成永久链接。生成完后，原 md 文件的 Front-matter 内会增加 abbrlink 字段，值为生成的 ID 。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> hexo </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> hexo </tag>
+            
+            <tag> 链接 </tag>
+            
+            <tag> 地址 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+  
+  
+</search>
