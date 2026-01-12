@@ -60,7 +60,7 @@
   isHome: true,
   isHighlightShrink: false,
   isToc: false,
-  postUpdate: '2026-01-12 10:03:15',
+  postUpdate: '2026-01-12 10:13:51',
   postMainColor: '',
 }</script><noscript><style type="text/css">
   #nav {
@@ -234,21 +234,14 @@ npm install hexo-wordcount –save or yarn add hexo-wordcount
 修改 主题配置文件:
 wordcount:  enable: true  post_wordcount: true  min2read: true  total_wordcount: true
 头像头像lishuai字数统计本博客所有文章除特别声明外，均采用 CC BY-NC-SA 4.0 许可协议。转载请注明来自 z00o！
-</div><a class="blog-slider__button" href="2026/01/08/字数统计/" alt="字数统计">详情   </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="2026/01/08/安知鱼主题配置/" title="安知鱼主题配置"><img width="48" height="48" alt="图片" onerror="this.src=undefined; this.onerror = null;"></a><div class="blog-slider__content"><span class="blog-slider__code">2026-01-08</span><a class="blog-slider__title" href="2026/01/08/安知鱼主题配置/" alt="安知鱼主题配置">安知鱼主题配置</a><div class="blog-slider__text">主题安装
-(npm安装):
-npm i hexo-theme-anzhiyu
-此方法只支持 Hexo 5.0.0 以上版本 通过 npm 安装并不会在 themes 里生成主题文件夹，而是在 node_modules 里生成
-
-应用主题
-打开 Hexo 根目录下的 config.yml, 找到以下配置项，把主题改为anzhiyu
-ExtensionsPlugins: https://hexo.io/plugins/Themes: https://hexo.io/themes/theme: anzhiyu
-安装 pug 和 stylus 渲染插件
-npm install hexo-renderer-pug hexo-renderer-stylus –save
-无法安装可以使用cnpm进行安装
-npm install hexo-renderer-pug hexo-renderer-stylus –save –registry&amp;#x3D;http://registry.npmmirror.com
-本地启动 hexo
-hexo clhexo ghexo s
-</div><a class="blog-slider__button" href="2026/01/08/安知鱼主题配置/" alt="安知鱼主题配置">详情   </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="2026/01/12/hello-world/" title="Hello World"><img width="48" height="48" alt="图片" onerror="this.src=undefined; this.onerror = null;"></a><div class="blog-slider__content"><span class="blog-slider__code">2026-01-12</span><a class="blog-slider__title" href="2026/01/12/hello-world/" alt="Hello World">Hello World</a><div class="blog-slider__text">Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
+</div><a class="blog-slider__button" href="2026/01/08/字数统计/" alt="字数统计">详情   </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="2026/01/08/搜索/" title="搜索"><img width="48" height="48" alt="图片" onerror="this.src=undefined; this.onerror = null;"></a><div class="blog-slider__content"><span class="blog-slider__code">2026-01-08</span><a class="blog-slider__title" href="2026/01/08/搜索/" alt="搜索">搜索</a><div class="blog-slider__text">搜索功能
+安装插件
+npm install hexo-generator-search –save
+可以在根 _config.yml 中配置这个插件
+ ##Local Search本地搜索search:path: search.xmlfield: postformat: htmllimit: 10000
+修改 主题配置文件
+local_search:  enable: false  preload: false  CDN:
+</div><a class="blog-slider__button" href="2026/01/08/搜索/" alt="搜索">详情   </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="2026/01/12/hello-world/" title="Hello World"><img width="48" height="48" alt="图片" onerror="this.src=undefined; this.onerror = null;"></a><div class="blog-slider__content"><span class="blog-slider__code">2026-01-12</span><a class="blog-slider__title" href="2026/01/12/hello-world/" alt="Hello World">Hello World</a><div class="blog-slider__text">Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
 Quick StartCreate a new post1$ hexo new &amp;quot;My New Post&amp;quot;
 
 More info: Writing
@@ -261,14 +254,20 @@ More info: Generating
 Deploy to remote sites1$ hexo deploy
 
 More info: Deployment
-</div><a class="blog-slider__button" href="2026/01/12/hello-world/" alt="Hello World">详情   </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="2026/01/08/搜索/" title="搜索"><img width="48" height="48" alt="图片" onerror="this.src=undefined; this.onerror = null;"></a><div class="blog-slider__content"><span class="blog-slider__code">2026-01-08</span><a class="blog-slider__title" href="2026/01/08/搜索/" alt="搜索">搜索</a><div class="blog-slider__text">搜索功能
-安装插件
-npm install hexo-generator-search –save
-可以在根 _config.yml 中配置这个插件
- ##Local Search本地搜索search:path: search.xmlfield: postformat: htmllimit: 10000
-修改 主题配置文件
-local_search:  enable: false  preload: false  CDN:
-</div><a class="blog-slider__button" href="2026/01/08/搜索/" alt="搜索">详情   </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div><div id="topPostGroup"><div class="top-group-list-item"><div class="post_cover left_radius"><a href="2026/01/08/字数统计/" title="字数统计"><span class="top-group-text">荐</span><img class="post_bg" alt="字数统计" onerror="this.src=undefined; this.onerror = null;"></a></div><div class="top-group-info"><a class="article-title" href="2026/01/08/字数统计/" title="字数统计">字数统计</a></div></div><div class="top-group-list-item"><div class="post_cover left_radius"><a href="2026/01/08/安知鱼主题配置/" title="安知鱼主题配置"><span class="top-group-text">荐</span><img class="post_bg" alt="安知鱼主题配置" onerror="this.src=undefined; this.onerror = null;"></a></div><div class="top-group-info"><a class="article-title" href="2026/01/08/安知鱼主题配置/" title="安知鱼主题配置">安知鱼主题配置</a></div></div><div class="top-group-list-item"><div class="post_cover left_radius"><a href="2026/01/12/hello-world/" title="Hello World"><span class="top-group-text">荐</span><img class="post_bg" alt="Hello World" onerror="this.src=undefined; this.onerror = null;"></a></div><div class="top-group-info"><a class="article-title" href="2026/01/12/hello-world/" title="Hello World">Hello World</a></div></div><div class="top-group-list-item"><div class="post_cover left_radius"><a href="2026/01/08/搜索/" title="搜索"><span class="top-group-text">荐</span><img class="post_bg" alt="搜索" onerror="this.src=undefined; this.onerror = null;"></a></div><div class="top-group-info"><a class="article-title" href="2026/01/08/搜索/" title="搜索">搜索</a></div></div><div class="top-group-list-none"></div><div class="top-group-list-none"></div><div class="top-group-list-none"></div></div></div></div></div><script src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/swiper/swiper.min.js"></script><script>function initBlogSlider() {
+</div><a class="blog-slider__button" href="2026/01/12/hello-world/" alt="Hello World">详情   </a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;"><a class="blog-slider__img" href="2026/01/08/hexo本地环境配置/" title="hexo本地环境配置"><img width="48" height="48" alt="图片" onerror="this.src=undefined; this.onerror = null;"></a><div class="blog-slider__content"><span class="blog-slider__code">2026-01-08</span><a class="blog-slider__title" href="2026/01/08/hexo本地环境配置/" alt="hexo本地环境配置">hexo本地环境配置</a><div class="blog-slider__text">Hexo 本地环境配置一、安装git
+1.点击安装包，进行安装2.安装完成后，鼠标右键可以看到：Git Bash Here, 点击后打开命令窗口
+git –version        # 查看git版本
+二、安装Node.js
+点击安装包，进行安装
+安装完成后，配置环境变量，并在终端里面输入：
+
+node -v       # 查看node.js版本
+npm 的下载速度受到网络环境和源服务器的影响，如果存在 npm 命令执行非常慢的情况，可以使用国内的镜像源来加速下载
+
+npm config set registry https://registry.npmmirror.com   #切换为淘宝NPM镜像站npm config set registry https://mirrors.cloud.tencent.com/npm/  # 切换为腾讯镜像npm config set registry https://registry.npmjs.org  # 切换为官方镜像
+查看镜像使用状态
+npm config get registry  # 查看镜像使用状态
+如果返回 https:/ ...</div><a class="blog-slider__button" href="2026/01/08/hexo本地环境配置/" alt="hexo本地环境配置">详情   </a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div><div id="topPostGroup"><div class="top-group-list-item"><div class="post_cover left_radius"><a href="2026/01/08/字数统计/" title="字数统计"><span class="top-group-text">荐</span><img class="post_bg" alt="字数统计" onerror="this.src=undefined; this.onerror = null;"></a></div><div class="top-group-info"><a class="article-title" href="2026/01/08/字数统计/" title="字数统计">字数统计</a></div></div><div class="top-group-list-item"><div class="post_cover left_radius"><a href="2026/01/08/搜索/" title="搜索"><span class="top-group-text">荐</span><img class="post_bg" alt="搜索" onerror="this.src=undefined; this.onerror = null;"></a></div><div class="top-group-info"><a class="article-title" href="2026/01/08/搜索/" title="搜索">搜索</a></div></div><div class="top-group-list-item"><div class="post_cover left_radius"><a href="2026/01/12/hello-world/" title="Hello World"><span class="top-group-text">荐</span><img class="post_bg" alt="Hello World" onerror="this.src=undefined; this.onerror = null;"></a></div><div class="top-group-info"><a class="article-title" href="2026/01/12/hello-world/" title="Hello World">Hello World</a></div></div><div class="top-group-list-item"><div class="post_cover left_radius"><a href="2026/01/08/hexo本地环境配置/" title="hexo本地环境配置"><span class="top-group-text">荐</span><img class="post_bg" alt="hexo本地环境配置" onerror="this.src=undefined; this.onerror = null;"></a></div><div class="top-group-info"><a class="article-title" href="2026/01/08/hexo本地环境配置/" title="hexo本地环境配置">hexo本地环境配置</a></div></div><div class="top-group-list-none"></div><div class="top-group-list-none"></div><div class="top-group-list-none"></div></div></div></div></div><script src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/swiper/swiper.min.js"></script><script>function initBlogSlider() {
   var swiper = new Swiper(".blog-slider", {
     passiveListeners: true,
     spaceBetween: 30,
